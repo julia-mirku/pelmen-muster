@@ -77,12 +77,12 @@ section{padding:96px 0}
 .panel:hover{transform:translate(-3px,-3px) rotate(-.4deg);box-shadow:9px 9px 0 var(--ink)}
 .panel .pic{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:14px 14px 0;min-height:0}
 .panel .pic img{max-height:100%;object-fit:contain}
-.p1,.p2{grid-column:span 3;height:440px}
-.p3,.p4,.p5{grid-column:span 2;height:420px}
+.p1,.p2,.p3,.p5{grid-column:span 3;height:440px}
 .cap{position:absolute;left:12px;top:12px;max-width:78%;background:var(--yellow);border:2px solid var(--ink);padding:8px 14px;font-family:var(--hand);font-size:21px;line-height:1.25;z-index:2}
 .cap.bottom{top:auto;bottom:12px;left:auto;right:12px}
 .num{position:absolute;right:12px;top:10px;font-family:var(--hand);font-size:22px;color:var(--ink2)}
-.p5 .cap{background:var(--red);color:#fff}
+.p5 .cap{background:var(--red);color:#fff;left:auto;right:12px;top:12px}
+.p5 .num{right:auto;left:14px;top:auto;bottom:10px}
 
 /* shelf */
 .shelf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
@@ -184,11 +184,14 @@ footer .logo{color:var(--paper)}
   .lang button{padding:6px 8px}
   .logo{font-size:26px}
   .hero{padding:92px 0 40px}
-  .hero-art{max-width:300px;order:-1;margin-bottom:-6px}
+  .hero-art{max-width:200px;order:-1;margin-bottom:-4px}
+  .hero h1{font-size:36px;margin-bottom:14px}
+  .eyebrow{margin-bottom:14px;font-size:18px}
+  .btns{margin-top:20px}
   .arrows{display:none}
   .visit .btn{flex:1 1 auto;justify-content:center}
-  .sticker{width:104px;height:104px;padding:10px}
-  .sticker b{font-size:34px}.sticker span{font-size:14px}
+  .sticker{width:78px;height:78px;padding:6px;right:-8%;border-width:2px;box-shadow:3px 3px 0 var(--ink)}
+  .sticker b{font-size:26px}.sticker span{font-size:10.5px}
   .p1,.p2,.p3,.p4,.p5{height:360px}
   .cap{font-size:19px}
   .card{flex-basis:200px}
@@ -201,6 +204,7 @@ footer .logo{color:var(--paper)}
   .btn{padding:13px 20px;font-size:16px}
   .draft{bottom:10px;left:10px}
 }
+@media (max-width:760px){.draft{position:static;width:max-content;margin:16px auto 20px;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.panel{opacity:1;transform:none}}
 </style>
 </head>
@@ -254,8 +258,7 @@ footer .logo{color:var(--paper)}
       <figure class="panel p1" style="margin:0"><div class="cap" data-i="c1"></div><span class="num">1</span><div class="pic"><img src="../img/story1.webp" alt="" loading="lazy"></div></figure>
       <figure class="panel p2" style="margin:0"><div class="cap bottom" data-i="c2"></div><span class="num">2</span><div class="pic"><img src="../img/story2.webp" alt="" loading="lazy"></div></figure>
       <figure class="panel p3" style="margin:0"><div class="cap bottom" data-i="c3"></div><span class="num">3</span><div class="pic"><img src="../img/story3.webp" alt="" loading="lazy"></div></figure>
-      <figure class="panel p4" style="margin:0"><div class="cap" data-i="c4"></div><span class="num">4</span><div class="pic"><img src="../img/story4.webp" alt="" loading="lazy"></div></figure>
-      <figure class="panel p5" style="margin:0"><div class="cap bottom" data-i="c5"></div><span class="num">5</span><div class="pic"><img src="../img/story5.webp" alt="" loading="lazy"></div></figure>
+      <figure class="panel p5" style="margin:0"><div class="cap" data-i="c5"></div><span class="num">4</span><div class="pic"><img src="../img/story5.webp" alt="" loading="lazy"></div></figure>
     </div>
   </div>
 </section>
@@ -346,7 +349,7 @@ footer .logo{color:var(--paper)}
   <div class="wrap">
     <div>
       <div class="logo">PELMEN</div>
-      <div class="fine">RS Commerce Schweiz GmbH · © 2026</div>
+      <div class="fine">Impressum: RS Commerce Schweiz GmbH, Sitz Unterägeri ZG, UID CHE-335.479.745 · © 2026</div>
     </div>
     <div class="soc">
       <a href="https://www.instagram.com/pelmen.ch" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -360,10 +363,10 @@ footer .logo{color:var(--paper)}
 <script>
 const T={
 de:{nStory:'Geschichte',nShelf:'Sortiment',nGifts:'Geschenke',nVisit:'Anfahrt & Zeiten',
-eyebrow:'Russischer Laden in Baar',h1:'Pelmeni wie bei Mama: <em>16&nbsp;Sekunden</em> vom Bahnhof.',
-lead:'Pelmeni und Wareniki, Hering und Kefir, Pastila und Halwa: über 1000 Produkte aus Russland und Osteuropa, die man in keinem Schweizer Supermarkt findet.',
+eyebrow:'Russischer Laden in Baar',h1:'Pelmeni wie aus der Kindheit: <em>16&nbsp;Sekunden</em> vom Bahnhof.',
+lead:'Pelmeni und Wareniki, Hering und Kefir, Pastila und Halwa: über 1000 Produkte aus Russland und Osteuropa. Fast alles, was Ihnen im Schweizer Supermarkt fehlt.',
 b1:'So finden Sie uns',b2:'Ins Regal schauen',sec:'Sek. vom Bahnhof',
-open:'Heute offen bis ',closed:'Jetzt geschlossen · wieder offen ',
+open:'Heute offen bis ',closed:'Jetzt geschlossen · öffnet ',today:'heute um ',tomorrow:'morgen um ',onDay:['am Sonntag um ','am Montag um ','am Dienstag um ','am Mittwoch um ','am Donnerstag um ','am Freitag um ','am Samstag um '],
 sH:'Eine Geschichte in fünf Bildern',sLead:'Kennen Sie das? Alles ist schön in der Schweiz, und trotzdem fehlt etwas.',
 c1:'Die Schweiz. Berge, Seen, Käse, Uhren, Schoggi…',c2:'…und trotzdem fehlt etwas zum grossen Glück.',c3:'«Kennst du schon PELMEN? In Baar!»',c4:'16 Sekunden im Laufschritt vom Bahnhof Baar. Bewiesenermassen.',c5:'Problema finita. En Guete!',
 shH:'Was bei uns im Regal steht',shLead:'Hier sehen Sie nur einen kleinen Teil. Im Laden warten über 1000 Produkte.',
@@ -372,14 +375,14 @@ gH:'Geschenke mit Geschichte',gLead:'Die bekanntesten Stücke russischer Volksku
 g1H:'Chochloma',g1T:'Holz, das wie Gold glänzt: von Hand bemalt, mehrfach lackiert und im Ofen gehärtet. Darum kann man aus echten Chochloma-Schalen auch essen und trinken.',g1Tip:'Echte Chochloma erkennt man am ovalen Etikett des Herstellers auf dem Boden. Bei uns gibt es nur echte.',
 g2H:'Tücher aus Pawlowski Possad',g2T:'Wolle und Seide mit den berühmten Blumenmustern, aus der traditionsreichen Tuchmanufaktur bei Moskau. Ein Geschenk, das man jahrelang trägt.',
 vH:'Wir sind ganz in der Nähe',pin:'Hier sind wir!',route:'Route planen',
-w1B:'16 Sekunden',w1T:'im Laufschritt vom Bahnhof Baar',w2B:'3 Minuten',w2T:'mit der Bahn ab Zug',w3B:'25–30 Minuten',w3T:'ab Luzern oder Zürich',w4T:'Poststrasse 3 (Migros, Coop), gleich gegenüber',
+w1B:'16 Sekunden',w1T:'im Laufschritt vom Bahnhof Baar. Nachweislich!',w2B:'3 Minuten',w2T:'mit der Bahn ab Zug',w3B:'25–30 Minuten',w3T:'ab Luzern oder Zürich',w4T:'Poststrasse 3 (Migros, Coop), gleich gegenüber',
 hH:'Öffnungszeiten',days:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],shut:'geschlossen',
 tabs:['Tiefkühler','Kühlregal','Vorrat','Süsses'],draft:'Entwurf'},
 en:{nStory:'Story',nShelf:'Products',nGifts:'Gifts',nVisit:'Directions & hours',
-eyebrow:'Russian shop in Baar',h1:'Pelmeni like Mum’s, <em>16&nbsp;seconds</em> from the station.',
-lead:'Pelmeni and vareniki, herring and kefir, pastila and halva: over 1,000 products from Russia and Eastern Europe that you won’t find in any Swiss supermarket.',
+eyebrow:'Russian shop in Baar',h1:'The pelmeni of your childhood, <em>16&nbsp;seconds</em> from the station.',
+lead:'Pelmeni and vareniki, herring and kefir, pastila and halva: over 1,000 products from Russia and Eastern Europe. Almost everything you miss in Swiss supermarkets.',
 b1:'How to find us',b2:'Look at the shelves',sec:'sec. from the station',
-open:'Open today until ',closed:'Closed now · open again ',
+open:'Open today until ',closed:'Closed now · opens ',today:'today at ',tomorrow:'tomorrow at ',onDay:['on Sunday at ','on Monday at ','on Tuesday at ','on Wednesday at ','on Thursday at ','on Friday at ','on Saturday at '],
 sH:'A story in five pictures',sLead:'Sound familiar? Everything in Switzerland is lovely, and yet something is missing.',
 c1:'Switzerland. Mountains, lakes, cheese, watches, chocolate…',c2:'…and yet something is missing.',c3:'“Have you heard of PELMEN? In Baar!”',c4:'16 seconds at a run from Baar station. Tested.',c5:'Problema finita. Enjoy!',
 shH:'What’s on our shelves',shLead:'This is only a small part. In the shop, over 1,000 products are waiting.',
@@ -388,14 +391,14 @@ gH:'Gifts with a story',gLead:'The best-known pieces of Russian folk art, in our
 g1H:'Khokhloma',g1T:'Wood that shines like gold: painted by hand, lacquered several times and hardened in a kiln. That’s why you can eat and drink from genuine Khokhloma bowls.',g1Tip:'Genuine Khokhloma has the maker’s oval label on the bottom. We sell only the real thing.',
 g2H:'Pavlovo Posad shawls',g2T:'Wool and silk with the famous floral patterns, from the historic shawl manufactory near Moscow. A gift worn for years.',
 vH:'We’re right nearby',pin:'We’re here!',route:'Plan your route',
-w1B:'16 seconds',w1T:'at a run from Baar station',w2B:'3 minutes',w2T:'by train from Zug',w3B:'25–30 minutes',w3T:'from Lucerne or Zurich',w4T:'Poststrasse 3 (Migros, Coop), right across the road',
+w1B:'16 seconds',w1T:'at a run from Baar station. Tested!',w2B:'3 minutes',w2T:'by train from Zug',w3B:'25–30 minutes',w3T:'from Lucerne or Zurich',w4T:'Poststrasse 3 (Migros, Coop), right across the road',
 hH:'Opening hours',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],shut:'closed',
 tabs:['Freezer','Chilled','Pantry','Sweets'],draft:'Draft'},
 ru:{nStory:'История',nShelf:'Ассортимент',nGifts:'Подарки',nVisit:'Как добраться',
-eyebrow:'Русский магазин в Баре',h1:'Пельмени как у мамы — <em>в&nbsp;16&nbsp;секундах</em> от вокзала.',
-lead:'Пельмени и вареники, селёдка и кефир, пастила и халва: больше 1000 товаров из России и Восточной Европы, которых нет в швейцарских супермаркетах.',
+eyebrow:'Русский магазин в Баре',h1:'Пельмени из детства — <em>в&nbsp;16&nbsp;секундах</em> от вокзала.',
+lead:'Пельмени и вареники, селёдка и кефир, пастила и халва: больше 1000 товаров из России и Восточной Европы. Почти всё, чего вам не хватает в швейцарских супермаркетах.',
 b1:'Как нас найти',b2:'Заглянуть на полки',sec:'сек. от вокзала',
-open:'Сегодня открыто до ',closed:'Сейчас закрыто · откроемся ',
+open:'Сегодня открыто до ',closed:'Сейчас закрыто · откроемся ',today:'сегодня в ',tomorrow:'завтра в ',onDay:['в воскресенье в ','в понедельник в ','во вторник в ','в среду в ','в четверг в ','в пятницу в ','в субботу в '],
 sH:'История в пяти картинках',sLead:'Знакомо? В Швейцарии всё прекрасно, и всё же чего-то не хватает.',
 c1:'Швейцария. Горы, озёра, сыр, часы, шоколад…',c2:'…и всё же чего-то не хватает для полного счастья.',c3:'«Ты уже знаешь про PELMEN? В Баре!»',c4:'16 секунд бегом от вокзала Бара. Проверено!',c5:'Problema finita. Приятного аппетита!',
 shH:'Что у нас на полках',shLead:'Здесь только малая часть. В магазине вас ждут больше 1000 товаров.',
@@ -404,7 +407,7 @@ gH:'Подарки с историей',gLead:'Самые узнаваемые �
 g1H:'Хохлома',g1T:'Дерево, которое блестит как золото: ручная роспись, несколько слоёв лака и закалка в печи. Поэтому из настоящей хохломы можно есть и пить.',g1Tip:'Настоящую хохлому узнают по овальной этикетке производителя на дне. У нас — только настоящая.',
 g2H:'Павловопосадские платки',g2T:'Шерсть и шёлк со знаменитыми цветочными узорами от старинной мануфактуры под Москвой. Подарок, который носят годами.',
 vH:'Мы совсем рядом',pin:'Мы здесь!',route:'Проложить маршрут',
-w1B:'16 секунд',w1T:'бегом от вокзала Бара',w2B:'3 минуты',w2T:'на электричке из Цуга',w3B:'25–30 минут',w3T:'из Люцерна или Цюриха',w4T:'Poststrasse 3 (Migros, Coop), прямо через дорогу',
+w1B:'16 секунд',w1T:'бегом от вокзала Бара. Проверено!',w2B:'3 минуты',w2T:'на электричке из Цуга',w3B:'25–30 минут',w3T:'из Люцерна или Цюриха',w4T:'Poststrasse 3 (Migros, Coop), прямо через дорогу',
 hH:'Время работы',days:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],shut:'выходной',
 tabs:['Морозилка','Холодильник','Бакалея','Сладкое'],draft:'Черновик'}};
 
@@ -414,14 +417,14 @@ const P=[
 ['pelmeni-home',0,'Hausgemachte Pelmeni, Schwein, 1 kg','Home-style pelmeni, pork, 1 kg','Пельмени домашние, свинина, 1 кг'],
 ['vareniki',0,'Wareniki mit Kartoffeln','Vareniki with potato','Вареники с картошкой'],
 ['vareniki-mushroom',0,'Wareniki mit Kartoffeln & Pilzen','Vareniki with potato & mushrooms','Вареники с картошкой и грибами'],
-['plombir',0,'Schokoladen-Plombir «UdSSR»','Chocolate plombir «USSR»','Пломбир шоколадный «СССР»'],
+['plombir',0,'Schokoladen-Plombir «UdSSR»','Chocolate plombir “USSR”','Пломбир шоколадный «СССР»'],
 ['creme-brulee',0,'Glace Crème brûlée','Crème brûlée ice cream','Мороженое «Крем-брюле»'],
 ['kefir',1,'Kefir','Kefir','Кефир'],
 ['tvorog',1,'Tworog (Quark)','Tvorog (farmer’s cheese)','Творог'],
 ['herring',1,'Hering nach Hausart','Home-style herring','Селёдочка по-домашнему'],
 ['sauerkraut',1,'Sauerkraut','Sauerkraut','Капуста квашеная'],
 ['sausage',1,'Krakauer Wurst','Krakowska sausage','Колбаса «Краковская»'],
-['kvas',1,'Kwas «Dobry»','Kvass «Dobry»','Квас «Добрый»'],
+['kvas',1,'Kwas «Dobry»','Kvass “Dobry”','Квас «Добрый»'],
 ['buckwheat',2,'Buchweizen Extra','Buckwheat Extra','Гречка экстра'],
 ['barley',2,'Perlgraupen','Pearl barley','Крупа перловая'],
 ['condensed-milk',2,'Kondensmilch','Condensed milk','Сгущёнка'],
@@ -429,20 +432,23 @@ const P=[
 ['tomatoes',2,'Eingelegte Tomaten mit Dill','Pickled tomatoes with dill','Томаты домашние укропные'],
 ['sprats',2,'Rigaer Sprotten','Riga sprats','Шпроты рижские'],
 ['medovik',3,'Honigtorte Medowik','Medovik honey cake','Торт «Медовик»'],
-['ptichye-moloko',3,'Pralinen «Vogelmilch»','«Bird’s Milk» sweets','Конфеты «Птичье молоко»'],
-['krasnaya-shapochka',3,'Bonbons «Rotkäppchen»','«Little Red Riding Hood» sweets','Конфеты «Красная Шапочка»'],
+['ptichye-moloko',3,'Pralinen «Vogelmilch»','“Bird’s Milk” sweets','Конфеты «Птичье молоко»'],
+['krasnaya-shapochka',3,'Bonbons «Rotkäppchen»','“Little Red Riding Hood” sweets','Конфеты «Красная Шапочка»'],
 ['chocolate',3,'Schokolade «Babajewski»','Babaevsky chocolate','Шоколад «Бабаевский»'],
 ['pastila',3,'Apfel-Pastila aus Beljow','Belyov apple pastila','Пастила Белёвская'],
-['halva',3,'Halwa «Druschba»','Halva «Druzhba»','Халва «Дружба»'],
+['halva',3,'Halwa «Druschba»','Halva “Druzhba”','Халва «Дружба»'],
 ['pryaniki',3,'Vanille-Prjaniki','Vanilla pryaniki','Пряники ванильные'],
 ['oat-cookies',3,'Haferkekse','Oat biscuits','Овсяное печенье'],
-['sushki',3,'Sushki, gesalzen','Salted sushki','Сушки-малютки солёные']];
+['sushki',3,'Suschki, gesalzen','Salted sushki','Сушки-малютки солёные']];
 
 const HRS={2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[10,14]};
 let L='de',CAT=0;
 try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pelmenLang');if(T[q])L=q}catch(e){}
 
-function zurichNow(){const s=new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'});return new Date(s)}
+const HOL=['12-25','12-26','01-01'];
+function zp(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);const y=+p.year,m=+p.month,day=+p.day;return{y,m,day,d:new Date(Date.UTC(y,m-1,day)).getUTCDay(),h:(+p.hour%24)+(+p.minute)/60}}
+function statusOf(t){const z=zp();for(let n=0;n<10;n++){const dt=new Date(Date.UTC(z.y,z.m-1,z.day+n));const md=String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0');const wd=dt.getUTCDay();const x=HOL.includes(md)?null:HRS[wd];if(!x)continue;if(n===0){if(z.h>=x[0]&&z.h<x[1])return[1,t.open+fmt(x[1])];if(z.h<x[0])return[0,t.closed+t.today+fmt(x[0])];continue}return[0,t.closed+(n===1?t.tomorrow:t.onDay[wd])+fmt(x[0])]}return[0,t.closed.replace(/ · .*/,'')]}
+function setStatus(t){const st=document.getElementById('status');const r=statusOf(t);st.className='status'+(r[0]?'':' closed');st.querySelector('span').textContent=r[1];document.querySelectorAll('.draft a').forEach(a=>a.href='../'+a.textContent.trim().toLowerCase()+'/?lang='+L)}
 function fmt(h){return String(h).padStart(2,'0')+':00'}
 function render(){
   const t=T[L];document.documentElement.lang=L;
@@ -456,13 +462,10 @@ function render(){
   P.filter(p=>p[1]===CAT).forEach(p=>{const c=document.createElement('div');c.className='card';c.innerHTML='<div class="im"><img loading="lazy" src="../img/p/'+p[0]+'.webp" alt=""></div><h3>'+p[li]+'</h3>'+(L==='ru'?'':'<div class="ru">'+p[4]+'</div>');strip.appendChild(c)});
   updArrows();
   // hours
-  const now=zurichNow(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  const d=zp().d;
   const order=[1,2,3,4,5,6,0];const box=document.getElementById('hours');box.innerHTML='';
   order.forEach(i=>{const r=document.createElement('div');r.className='hrow'+(i===d?' today':'');const hr=HRS[i];r.innerHTML='<span>'+t.days[i]+'</span>'+(hr?'<span>'+fmt(hr[0])+'–'+fmt(hr[1])+'</span>':'<span class="off">'+t.shut+'</span>');box.appendChild(r)});
-  const st=document.getElementById('status');const today=HRS[d];
-  if(today&&h>=today[0]&&h<today[1]){st.className='status';st.querySelector('span').textContent=t.open+fmt(today[1])}
-  else{let k=d,first=true,txt='';for(let n=0;n<8;n++){const hr=HRS[k];if(hr&&!(first&&h>=hr[0])){txt=(n===0?'':t.days[k]+' ')+fmt(hr[0]);break}k=(k+1)%7;first=false}
-    st.className='status closed';st.querySelector('span').textContent=t.closed+txt}
+  setStatus(t);
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('pelmenLang',L)}catch(e){};render()});
 const strip=document.getElementById('strip');
