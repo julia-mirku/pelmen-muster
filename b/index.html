@@ -45,8 +45,8 @@ section{padding:110px 0}
 
 /* hero */
 .hero{padding:128px 0 90px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(46px,6.4vw,96px);font-weight:900;margin-bottom:26px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,5.6vw,84px);font-weight:900;margin-bottom:26px}
 .hero h1 span{color:var(--gold)}
 .hero .lead{color:var(--cream2);font-size:21px}
 .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
@@ -64,14 +64,14 @@ section{padding:110px 0}
 .runner:hover .tag{transform:rotate(0) scale(1.05)}
 
 /* board */
-.board{margin-top:46px;background:var(--coal);border:1px solid #33302a;border-radius:16px;padding:20px 22px 16px;display:inline-block;max-width:100%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.board{margin-top:40px;overflow:hidden;background:var(--coal);border:1px solid #33302a;border-radius:16px;padding:20px 22px 16px;display:inline-block;max-width:100%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .bhead{display:flex;justify-content:space-between;align-items:center;gap:16px;font:800 13px var(--body);color:var(--mute);margin-bottom:12px}
 .bhead b{color:var(--gold);font:700 14px var(--disp);letter-spacing:.06em}
 .brow{display:flex;gap:12px;padding:7px 0;border-top:1px solid #2c2925;cursor:default;transition:background .2s}
 .brow:first-of-type{border-top:0}
 .brow:hover .cell{background:#3a2a10}
 .fld{display:flex;gap:3px}
-.cell{width:24px;height:34px;background:#0c0b0a;border-radius:4px;display:grid;place-items:center;font:700 19px var(--mono);color:var(--cream);position:relative;overflow:hidden;transition:background .2s}
+.cell{width:21px;height:32px;background:#0c0b0a;border-radius:4px;display:grid;place-items:center;font:700 17px var(--mono);color:var(--cream);position:relative;overflow:hidden;transition:background .2s}
 .cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.65)}
 .fld.t .cell{color:var(--gold)}
 .blabels{display:flex;gap:12px;font:800 11px var(--body);color:#7d7466;margin-bottom:4px}
@@ -94,7 +94,7 @@ section{padding:110px 0}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
 .idx{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:start}
 .list{border-top:2px solid var(--black)}
-.item{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;padding:18px 8px;border-bottom:1px solid #cdbf9f;cursor:pointer;transition:background .2s, padding .25s}
+.item{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;padding:18px 8px;border-bottom:1px solid #cdbf9f;cursor:default;transition:background .2s, padding .25s}
 .item .n{font:700 14px var(--mono);color:#9a8c72}
 .item h3{font-weight:700;font-size:clamp(19px,2vw,26px);line-height:1.2}
 .item .ru{font:600 15px var(--body);color:#7a6d57;margin-top:3px}
@@ -173,11 +173,15 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s, transform .8s}
 .reveal.in{opacity:1;transform:none}
 
+@media (max-width:1200px){
+  .hero .wrap{grid-template-columns:1fr}
+  .runner{max-width:280px;justify-self:center;margin-top:20px}
+  .hero{padding-top:110px}
+}
 @media (max-width:1020px){
-  .hero .wrap,.idx,.miss .wrap,.vgrid{grid-template-columns:1fr}
-  .runner{max-width:340px;order:-1}
+  .idx,.miss .wrap,.vgrid{grid-template-columns:1fr}
   .stage{display:none}
-  .item{grid-template-columns:72px 1fr auto}
+  .item{grid-template-columns:72px 1fr}
   .item .n{display:none}
   .item .thumb{display:grid;place-items:center;width:72px;height:72px;background:#fff;border-radius:14px;padding:6px}
   .item .thumb img{max-height:60px;object-fit:contain}
@@ -195,7 +199,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   .top .wrap{gap:12px}
   .lang button{padding:6px 8px}
   .hero{padding:100px 0 64px}
-  .runner{max-width:250px}
+  .runner{max-width:190px;justify-self:center;order:-1;margin-top:0}
   .runner .tag{font-size:13px;padding:9px 13px;left:-10%}
   .hero h1{font-size:clamp(30px,9.2vw,50px)}
   .bhead span{display:none}
@@ -206,11 +210,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   .board{padding:14px 12px 10px;display:block}
   .brow,.blabels{gap:6px}
   .fld{gap:1.5px}
-  .cell{width:9.4px;height:24px;font-size:11.5px;border-radius:2px}
+  .cell{width:9px;height:24px;font-size:11px;border-radius:2px}
   .bhead{font-size:11px}.bhead b{font-size:12px}
   .blabels{font-size:9px}
   .ticker div{font-size:17px;padding:14px 0}
-  .item{grid-template-columns:64px 1fr auto;gap:14px;padding:14px 4px}
+  .item{grid-template-columns:64px 1fr;gap:14px;padding:14px 4px}
   .item .thumb{width:64px;height:64px}
   .item .go{width:32px;height:32px}
   .gcard .ph{height:250px}
@@ -220,6 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   .more b{font-size:38px}
   .panel{padding:20px}
 }
+@media (max-width:760px){.draft{position:static;width:max-content;margin:16px auto 20px;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -245,14 +250,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <div class="kicker" data-i="kick"></div>
       <h1 data-i="h1" data-html></h1>
       <p class="lead" data-i="lead"></p>
+      <div class="btns">
+        <a class="btn red" href="#visit" data-i="b1"></a>
+        <a class="btn" href="#shelf" data-i="b2"></a>
+      </div>
       <div class="board" id="board" aria-label="Fahrplan">
         <div class="bhead"><b data-i="bTitle"></b><span>PELMEN · Bahnhofstrasse 16</span></div>
         <div class="blabels" id="blabels"></div>
         <div id="brows"></div>
-      </div>
-      <div class="btns">
-        <a class="btn red" href="#visit" data-i="b1"></a>
-        <a class="btn" href="#shelf" data-i="b2"></a>
       </div>
     </div>
     <div class="runner">
@@ -340,7 +345,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
 <footer>
   <div class="wrap">
-    <div><div class="logo" style="margin-bottom:6px"><i></i>PELMEN</div>RS Commerce Schweiz GmbH · © 2026</div>
+    <div><div class="logo" style="margin-bottom:6px"><i></i>PELMEN</div>Impressum: RS Commerce Schweiz GmbH, Sitz Unterägeri ZG, UID CHE-335.479.745 · © 2026</div>
     <div class="soc">
       <a href="https://www.instagram.com/pelmen.ch" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
       <a href="https://www.facebook.com/pelmen.ch/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h3l.5-3.5z"/></svg></a>
@@ -353,44 +358,44 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <script>
 const T={
 de:{nShelf:'Sortiment',nGifts:'Geschenke',nVisit:'Anfahrt & Zeiten',kick:'Russischer Laden in Baar',
-h1:'Der Geschmack <span>von zu Hause.</span>',lead:'Pelmeni, Wareniki, Kefir, Hering, Pastila und über 1000 weitere Produkte aus Russland und Osteuropa.',
+h1:'16 Sekunden <span>bis zu den Pelmeni.</span>',lead:'Pelmeni, Wareniki, Kefir, Hering, Pastila und über 1000 weitere Produkte aus Russland und Osteuropa.',
 bTitle:'NACH PELMEN',labels:['VON','WIE','DAUER'],
-rows:[['BAAR BHF','ZU FUSS','16 SEK'],['ZUG','BAHN','3 MIN'],['LUZERN','BAHN·AUTO','25-30 MIN'],['ZÜRICH','BAHN·AUTO','25-30 MIN']],
+rows:[['BAAR BHF','ZU FUSS','16 SEK'],['ZUG','BAHN','3 MIN'],['LUZERN','BAHN·AUTO','25–30 MIN'],['ZÜRICH','BAHN·AUTO','25–30 MIN']],
 b1:'Anfahrt & Öffnungszeiten',b2:'Sortiment ansehen',tag:'16 Sek. ab Bahnhof!',
 iKick:'Sortiment',iH:'Was im Regal steht',iLead:'Ein kleiner Ausschnitt aus unserem Regal. Im Laden warten über 1000 Produkte.',
-chips:['Tiefkühler','Kühlregal','Vorrat','Süsses'],more:'Produkte im Laden. Kommen Sie vorbei und lassen Sie sich überraschen.',
-mKick:'Etwas fehlt?',mH:'Berge, Seen, Schoggi… <span>und trotzdem fehlt etwas?</span>',mT:'Pelmeni und Hering, Kefir und Zefir, die Geschmäcker aus der Kindheit. Und wenn Sie etwas bei uns nicht finden: Schreiben Sie uns, wir nehmen jeden Wunsch auf.',mB:'Wunsch per E-Mail',
+chips:['Tiefkühler','Kühlregal','Vorrat','Süsses'],more:'Produkte warten im Laden in Baar.',
+mKick:'Etwas fehlt?',mH:'Berge, Seen, Schoggi… <span>und trotzdem fehlt etwas?</span>',mT:'Pelmeni und Hering, Kefir und Zefir: der Geschmack der Kindheit. Und wenn Sie etwas bei uns nicht finden: Schreiben Sie uns, wir nehmen jeden Wunsch auf.',mB:'Wunsch per E-Mail',
 gKick:'Exklusiv',gH:'Geschenke mit Geschichte',gLead:'Die bekanntesten Stücke russischer Volkskunst, bei uns im Laden in Baar.',
 g1H:'Chochloma',g1T:'Holz, das wie Gold glänzt: von Hand bemalt, mehrfach lackiert und im Ofen gehärtet. Darum kann man aus echten Chochloma-Schalen auch essen und trinken.',g1N:'Echte Chochloma erkennt man am ovalen Etikett des Herstellers auf dem Boden. Bei uns gibt es nur echte.',
 g2H:'Tücher aus Pawlowski Possad',g2T:'Wolle und Seide mit den berühmten Blumenmustern, aus der traditionsreichen Tuchmanufaktur bei Moskau. Ein Geschenk, das man jahrelang trägt.',
 vKick:'Anfahrt & Öffnungszeiten',route:'Route planen',hH:'Öffnungszeiten',park:'Poststrasse 3 (Migros, Coop), gleich gegenüber',
-open:'Jetzt offen bis ',closed:'Jetzt geschlossen · wieder offen ',days:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],shut:'geschlossen',draft:'Entwurf'},
+open:'Jetzt offen bis ',closed:'Jetzt geschlossen · öffnet ',today:'heute um ',tomorrow:'morgen um ',onDay:['am Sonntag um ','am Montag um ','am Dienstag um ','am Mittwoch um ','am Donnerstag um ','am Freitag um ','am Samstag um '],days:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],shut:'geschlossen',draft:'Entwurf'},
 en:{nShelf:'Products',nGifts:'Gifts',nVisit:'Directions & hours',kick:'Russian shop in Baar',
-h1:'The taste <span>of home.</span>',lead:'Pelmeni, vareniki, kefir, herring, pastila and over 1,000 more products from Russia and Eastern Europe.',
+h1:'16 seconds <span>to your pelmeni.</span>',lead:'Pelmeni, vareniki, kefir, herring, pastila and over 1,000 more products from Russia and Eastern Europe.',
 bTitle:'TO PELMEN',labels:['FROM','BY','TIME'],
-rows:[['BAAR STN','ON FOOT','16 SEC'],['ZUG','TRAIN','3 MIN'],['LUCERNE','TRAIN·CAR','25-30 MIN'],['ZURICH','TRAIN·CAR','25-30 MIN']],
+rows:[['BAAR STN','ON FOOT','16 SEC'],['ZUG','TRAIN','3 MIN'],['LUCERNE','TRAIN·CAR','25–30 MIN'],['ZURICH','TRAIN·CAR','25–30 MIN']],
 b1:'Directions & opening hours',b2:'See the products',tag:'16 sec. from the station!',
 iKick:'Products',iH:'What’s on the shelves',iLead:'A small glimpse of our shelves. Over 1,000 products are waiting in the shop.',
-chips:['Freezer','Chilled','Pantry','Sweets'],more:'products in the shop. Drop in and be surprised.',
+chips:['Freezer','Chilled','Pantry','Sweets'],more:'products are waiting in the shop in Baar.',
 mKick:'Something missing?',mH:'Mountains, lakes, chocolate… <span>and yet something’s missing?</span>',mT:'Pelmeni and herring, kefir and zefir, the tastes of childhood. And if you can’t find something here, write to us. We take note of every wish.',mB:'Send us your wish',
 gKick:'Exclusive',gH:'Gifts with a story',gLead:'The best-known pieces of Russian folk art, in our shop in Baar.',
 g1H:'Khokhloma',g1T:'Wood that shines like gold: painted by hand, lacquered several times and hardened in a kiln. That’s why you can eat and drink from genuine Khokhloma bowls.',g1N:'Genuine Khokhloma has the maker’s oval label on the bottom. We sell only the real thing.',
 g2H:'Pavlovo Posad shawls',g2T:'Wool and silk with the famous floral patterns, from the historic shawl manufactory near Moscow. A gift worn for years.',
 vKick:'Directions & opening hours',route:'Plan your route',hH:'Opening hours',park:'Poststrasse 3 (Migros, Coop), right across the road',
-open:'Open now until ',closed:'Closed now · open again ',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],shut:'closed',draft:'Draft'},
+open:'Open now until ',closed:'Closed now · opens ',today:'today at ',tomorrow:'tomorrow at ',onDay:['on Sunday at ','on Monday at ','on Tuesday at ','on Wednesday at ','on Thursday at ','on Friday at ','on Saturday at '],days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],shut:'closed',draft:'Draft'},
 ru:{nShelf:'Ассортимент',nGifts:'Подарки',nVisit:'Как добраться',kick:'Русский магазин в Баре',
-h1:'Вкус <span>родного дома.</span>',lead:'Пельмени, вареники, кефир, селёдка, пастила и ещё больше 1000 товаров из России и Восточной Европы.',
+h1:'16 секунд <span>до пельменей.</span>',lead:'Пельмени, вареники, кефир, селёдка, пастила и ещё больше 1000 товаров из России и Восточной Европы.',
 bTitle:'ДО PELMEN',labels:['ОТКУДА','КАК','ВРЕМЯ'],
-rows:[['БАР ВОКЗ','ПЕШКОМ','16 СЕК'],['ЦУГ','ПОЕЗД','3 МИН'],['ЛЮЦЕРН','ПОЕЗД·АВТО','25-30 МИН'],['ЦЮРИХ','ПОЕЗД·АВТО','25-30 МИН']],
+rows:[['БАР ВОКЗ','ПЕШКОМ','16 СЕК'],['ЦУГ','ПОЕЗД','3 МИН'],['ЛЮЦЕРН','ПОЕЗД·АВТО','25–30 МИН'],['ЦЮРИХ','ПОЕЗД·АВТО','25–30 МИН']],
 b1:'Как добраться и часы работы',b2:'Смотреть ассортимент',tag:'16 сек. от вокзала!',
 iKick:'Ассортимент',iH:'Что на полках',iLead:'Небольшой кусочек наших полок. В магазине вас ждут больше 1000 товаров.',
-chips:['Морозилка','Холодильник','Бакалея','Сладкое'],more:'товаров в магазине. Приезжайте — ассортимент вас приятно удивит.',
+chips:['Морозилка','Холодильник','Бакалея','Сладкое'],more:'товаров ждут вас в магазине в Баре.',
 mKick:'Чего-то не хватает?',mH:'Горы, озёра, шоколад… <span>а чего-то не хватает?</span>',mT:'Пельмени и селёдка, кефир и зефир — вкусы из детства. А если чего-то у нас не нашли, напишите нам — мы всё учтём.',mB:'Написать пожелание',
-gKick:'Exclusive',gH:'Подарки с историей',gLead:'Самые узнаваемые образцы русского народного искусства — у нас в магазине в Баре.',
+gKick:'Эксклюзив',gH:'Подарки с историей',gLead:'Самые узнаваемые образцы русского народного искусства — у нас в магазине в Баре.',
 g1H:'Хохлома',g1T:'Дерево, которое блестит как золото: ручная роспись, несколько слоёв лака и закалка в печи. Поэтому из настоящей хохломы можно есть и пить.',g1N:'Настоящую хохлому узнают по овальной этикетке производителя на дне. У нас — только настоящая.',
 g2H:'Павловопосадские платки',g2T:'Шерсть и шёлк со знаменитыми цветочными узорами от старинной мануфактуры под Москвой. Подарок, который носят годами.',
 vKick:'Как добраться и часы работы',route:'Проложить маршрут',hH:'Время работы',park:'Poststrasse 3 (Migros, Coop), прямо через дорогу',
-open:'Сейчас открыто до ',closed:'Сейчас закрыто · откроемся ',days:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],shut:'выходной',draft:'Черновик'}};
+open:'Сейчас открыто до ',closed:'Сейчас закрыто · откроемся ',today:'сегодня в ',tomorrow:'завтра в ',onDay:['в воскресенье в ','в понедельник в ','во вторник в ','в среду в ','в четверг в ','в пятницу в ','в субботу в '],days:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],shut:'выходной',draft:'Черновик'}};
 
 const P=[
 ['pelmeni-novosibirsk',0,'Pelmeni «Nowosibirskije»','Novosibirsk pelmeni','Пельмени «Новосибирские»'],
@@ -398,14 +403,14 @@ const P=[
 ['pelmeni-home',0,'Hausgemachte Pelmeni, Schwein, 1 kg','Home-style pelmeni, pork, 1 kg','Пельмени домашние, свинина, 1 кг'],
 ['vareniki',0,'Wareniki mit Kartoffeln','Vareniki with potato','Вареники с картошкой'],
 ['vareniki-mushroom',0,'Wareniki mit Kartoffeln & Pilzen','Vareniki with potato & mushrooms','Вареники с картошкой и грибами'],
-['plombir',0,'Schokoladen-Plombir «UdSSR»','Chocolate plombir «USSR»','Пломбир шоколадный «СССР»'],
+['plombir',0,'Schokoladen-Plombir «UdSSR»','Chocolate plombir “USSR”','Пломбир шоколадный «СССР»'],
 ['creme-brulee',0,'Glace Crème brûlée','Crème brûlée ice cream','Мороженое «Крем-брюле»'],
 ['kefir',1,'Kefir','Kefir','Кефир'],
 ['tvorog',1,'Tworog (Quark)','Tvorog (farmer’s cheese)','Творог'],
 ['herring',1,'Hering nach Hausart','Home-style herring','Селёдочка по-домашнему'],
 ['sauerkraut',1,'Sauerkraut','Sauerkraut','Капуста квашеная'],
 ['sausage',1,'Krakauer Wurst','Krakowska sausage','Колбаса «Краковская»'],
-['kvas',1,'Kwas «Dobry»','Kvass «Dobry»','Квас «Добрый»'],
+['kvas',1,'Kwas «Dobry»','Kvass “Dobry”','Квас «Добрый»'],
 ['buckwheat',2,'Buchweizen Extra','Buckwheat Extra','Гречка экстра'],
 ['barley',2,'Perlgraupen','Pearl barley','Крупа перловая'],
 ['condensed-milk',2,'Kondensmilch','Condensed milk','Сгущёнка'],
@@ -413,21 +418,24 @@ const P=[
 ['tomatoes',2,'Eingelegte Tomaten mit Dill','Pickled tomatoes with dill','Томаты домашние укропные'],
 ['sprats',2,'Rigaer Sprotten','Riga sprats','Шпроты рижские'],
 ['medovik',3,'Honigtorte Medowik','Medovik honey cake','Торт «Медовик»'],
-['ptichye-moloko',3,'Pralinen «Vogelmilch»','«Bird’s Milk» sweets','Конфеты «Птичье молоко»'],
-['krasnaya-shapochka',3,'Bonbons «Rotkäppchen»','«Little Red Riding Hood» sweets','Конфеты «Красная Шапочка»'],
+['ptichye-moloko',3,'Pralinen «Vogelmilch»','“Bird’s Milk” sweets','Конфеты «Птичье молоко»'],
+['krasnaya-shapochka',3,'Bonbons «Rotkäppchen»','“Little Red Riding Hood” sweets','Конфеты «Красная Шапочка»'],
 ['chocolate',3,'Schokolade «Babajewski»','Babaevsky chocolate','Шоколад «Бабаевский»'],
 ['pastila',3,'Apfel-Pastila aus Beljow','Belyov apple pastila','Пастила Белёвская'],
-['halva',3,'Halwa «Druschba»','Halva «Druzhba»','Халва «Дружба»'],
+['halva',3,'Halwa «Druschba»','Halva “Druzhba”','Халва «Дружба»'],
 ['pryaniki',3,'Vanille-Prjaniki','Vanilla pryaniki','Пряники ванильные'],
 ['oat-cookies',3,'Haferkekse','Oat biscuits','Овсяное печенье'],
 ['sushki',3,'Sushki, gesalzen','Salted sushki','Сушки-малютки солёные']];
 
 const HRS={2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[10,14]};
-const W=[8,10,9];
+const W=[9,11,9];
 let L='de',CAT=0,SEL=0;
 try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pelmenLang');if(T[q])L=q}catch(e){}
 const li=()=>L==='de'?2:L==='en'?3:4;
-function zurichNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}))}
+const HOL=['12-25','12-26','01-01'];
+function zp(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);const y=+p.year,m=+p.month,day=+p.day;return{y,m,day,d:new Date(Date.UTC(y,m-1,day)).getUTCDay(),h:(+p.hour%24)+(+p.minute)/60}}
+function statusOf(t){const z=zp();for(let n=0;n<10;n++){const dt=new Date(Date.UTC(z.y,z.m-1,z.day+n));const md=String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0');const wd=dt.getUTCDay();const x=HOL.includes(md)?null:HRS[wd];if(!x)continue;if(n===0){if(z.h>=x[0]&&z.h<x[1])return[1,t.open+fmt(x[1])];if(z.h<x[0])return[0,t.closed+t.today+fmt(x[0])];continue}return[0,t.closed+(n===1?t.tomorrow:t.onDay[wd])+fmt(x[0])]}return[0,t.closed.replace(/ · .*/,'')]}
+function setStatus(t){const st=document.getElementById('status');const r=statusOf(t);st.className='status'+(r[0]?'':' closed');st.querySelector('span').textContent=r[1];document.querySelectorAll('.draft a').forEach(a=>a.href='../'+a.textContent.trim().toLowerCase()+'/?lang='+L)}
 function fmt(h){return String(h).padStart(2,'0')+':00'}
 const FL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789АБВГДЕЖЗИКЛМНОПРСТУЦЧ';
 function field(text,w,cls){const f=document.createElement('div');f.className='fld '+(cls||'');const s=text.padEnd(w,' ').slice(0,w);for(const ch of s){const c=document.createElement('span');c.className='cell';c.dataset.t=ch;c.textContent=ch;f.appendChild(c)}return f}
@@ -443,7 +451,7 @@ function board(animate){
 }
 function showSel(){
   const items=P.filter(p=>p[1]===CAT);const p=items[SEL]||items[0];const img=document.getElementById('stageImg');
-  img.classList.add('swap');setTimeout(()=>{img.src='../img/p/'+p[0]+'.webp';img.onload=()=>img.classList.remove('swap')},140);
+  img.classList.add('swap');setTimeout(()=>{img.src='../img/p/'+p[0]+'.webp';img.onload=img.onerror=()=>img.classList.remove('swap')},140);
   document.getElementById('stageCap').innerHTML=p[li()]+(L==='ru'?'':'<small>'+p[4]+'</small>');
   document.querySelectorAll('.item').forEach((el,i)=>el.classList.toggle('on',i===SEL));
 }
@@ -452,7 +460,7 @@ function list(){
   t.chips.forEach((n,i)=>{const b=document.createElement('button');b.className='chip'+(i===CAT?' on':'');b.textContent=n;b.onclick=()=>{CAT=i;SEL=0;list()};ch.appendChild(b)});
   const ls=document.getElementById('list');ls.innerHTML='';
   P.filter(p=>p[1]===CAT).forEach((p,i)=>{const d=document.createElement('div');d.className='item';
-    d.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="thumb"><img loading="lazy" src="../img/p/'+p[0]+'.webp" alt=""></span><div><h3>'+p[li()]+'</h3>'+(L==='ru'?'':'<div class="ru">'+p[4]+'</div>')+'</div><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+    d.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="thumb"><img loading="lazy" src="../img/p/'+p[0]+'.webp" alt=""></span><div><h3>'+p[li()]+'</h3>'+(L==='ru'?'':'<div class="ru">'+p[4]+'</div>')+'</div>';
     d.onmouseenter=()=>{if(SEL!==i){SEL=i;showSel()}};d.onclick=()=>{SEL=i;showSel()};ls.appendChild(d)});
   showSel();
 }
@@ -461,11 +469,9 @@ function render(animate){
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null||typeof v!=='string')return;if(el.hasAttribute('data-html'))el.innerHTML=v;else el.textContent=v});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
   board(animate);list();
-  const now=zurichNow(),d=now.getDay(),hr=now.getHours()+now.getMinutes()/60;const box=document.getElementById('hours');box.innerHTML='';
+  const d=zp().d;const box=document.getElementById('hours');box.innerHTML='';
   [1,2,3,4,5,6,0].forEach(i=>{const r=document.createElement('div');r.className='hrow'+(i===d?' today':'');const x=HRS[i];r.innerHTML='<span>'+t.days[i]+'</span>'+(x?'<span>'+fmt(x[0])+'–'+fmt(x[1])+'</span>':'<span class="off">'+t.shut+'</span>');box.appendChild(r)});
-  const st=document.getElementById('status'),today=HRS[d];
-  if(today&&hr>=today[0]&&hr<today[1]){st.className='status';st.querySelector('span').textContent=t.open+fmt(today[1])}
-  else{let k=d,first=true,txt='';for(let n=0;n<8;n++){const x=HRS[k];if(x&&!(first&&hr>=x[0])){txt=(n===0?'':t.days[k]+' ')+fmt(x[0]);break}k=(k+1)%7;first=false}st.className='status closed';st.querySelector('span').textContent=t.closed+txt}
+  setStatus(t);
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('pelmenLang',L)}catch(e){};render(true)});
 render(true);
