@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PELMEN Baar · Russischer Laden</title>
+<meta name="description" content="Pelmeni, Wareniki, Hering, Kefir und über 1000 Produkte aus Russland und Osteuropa. Bahnhofstrasse 16, Baar, 16 Sekunden vom Bahnhof.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf5e6; --paper2:#f4ead2; --ink:#24201b; --ink2:#4a443b;
+  --yellow:#ffd54a; --red:#d6392a; --red2:#b82c20; --sky:#cfe5f5; --white:#fffdf8;
+  --hand:'Pangolin', 'Comic Sans MS', cursive; --body:'Nunito', system-ui, sans-serif;
+  --wob:255px 18px 225px 18px/18px 225px 18px 255px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.dots{background-image:radial-gradient(rgba(36,32,27,.09) 1.2px,transparent 1.4px);background-size:14px 14px}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.12;margin:0}
+h2{font-size:clamp(34px,4.4vw,54px)}
+.lead{font-size:20px;color:var(--ink2);max-width:620px}
+section{padding:96px 0}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--paper);border-bottom:3px solid var(--ink);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.top.hide{transform:translateY(-105%)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:72px}
+.logo{font-family:var(--hand);font-size:30px;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.logo .burst{width:42px;height:42px;flex:none}
+.nav{display:flex;gap:6px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border:2px solid transparent;border-radius:var(--wob);transition:.2s}
+.nav a:hover{border-color:var(--ink);background:var(--yellow)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font:800 13px var(--body);padding:6px 11px;transition:.2s}
+.lang button:hover{background:var(--yellow)}
+.lang button.on{background:var(--ink);color:var(--paper)}
+.burger{display:none}
+
+/* hero */
+.hero{padding:132px 0 70px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font-family:var(--hand);font-size:21px;background:var(--white);border:2px solid var(--ink);padding:4px 16px;border-radius:var(--wob);transform:rotate(-2deg);margin-bottom:22px}
+.hero h1{font-size:clamp(42px,4.9vw,68px);margin-bottom:22px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 4px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 17px var(--body);text-decoration:none;padding:15px 26px;border:3px solid var(--ink);border-radius:var(--wob);background:var(--white);box-shadow:5px 5px 0 var(--ink);transition:transform .18s, box-shadow .18s, background .18s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:var(--yellow)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2)}
+.status{margin-top:26px;display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.status i{width:12px;height:12px;border-radius:50%;background:#2e9d4f;box-shadow:0 0 0 4px rgba(46,157,79,.18)}
+.status.closed i{background:var(--red);box-shadow:0 0 0 4px rgba(214,57,42,.18)}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:560px;justify-self:center;width:100%}
+.hero-art svg.star{position:absolute;inset:0;width:100%;height:100%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-art img{position:absolute;left:13%;top:4%;width:74%;height:auto;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.sticker{position:absolute;right:2%;bottom:10%;background:var(--red);color:#fff;font-family:var(--hand);text-align:center;line-height:1;padding:18px 16px;border:3px solid var(--ink);border-radius:50%;width:132px;height:132px;display:flex;flex-direction:column;justify-content:center;transform:rotate(10deg);box-shadow:5px 5px 0 var(--ink);transition:transform .25s}
+.sticker:hover{transform:rotate(-4deg) scale(1.06)}
+.sticker b{font-size:44px;font-weight:400}
+.sticker span{font-size:17px}
+
+/* story */
+.story{background:var(--white);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.story h2{margin-bottom:12px}
+.page{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:46px}
+.panel{position:relative;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s, box-shadow .3s;opacity:0;transform:translateY(26px)}
+.panel.in{opacity:1;transform:none}
+.panel:hover{transform:translate(-3px,-3px) rotate(-.4deg);box-shadow:9px 9px 0 var(--ink)}
+.panel .pic{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:14px 14px 0;min-height:0}
+.panel .pic img{max-height:100%;object-fit:contain}
+.p1,.p2{grid-column:span 3;height:440px}
+.p3,.p4,.p5{grid-column:span 2;height:420px}
+.cap{position:absolute;left:12px;top:12px;max-width:78%;background:var(--yellow);border:2px solid var(--ink);padding:8px 14px;font-family:var(--hand);font-size:21px;line-height:1.25;z-index:2}
+.cap.bottom{top:auto;bottom:12px;left:auto;right:12px}
+.num{position:absolute;right:12px;top:10px;font-family:var(--hand);font-size:22px;color:var(--ink2)}
+.p5 .cap{background:var(--red);color:#fff}
+
+/* shelf */
+.shelf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 8px}
+.tab{all:unset;cursor:pointer;font:800 16px var(--body);padding:10px 20px;border:2px solid var(--ink);border-radius:var(--wob);background:var(--white);transition:.2s}
+.tab:hover{background:var(--yellow);transform:rotate(-1.5deg)}
+.tab.on{background:var(--ink);color:var(--paper)}
+.tab small{font-weight:600;opacity:.65;margin-left:4px}
+.strip-wrap{position:relative}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 6px 34px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.plank{height:16px;background:#b98a55;border:3px solid var(--ink);border-radius:6px;box-shadow:0 7px 0 rgba(36,32,27,.15);margin-top:-30px;position:relative;z-index:0}
+.card{flex:0 0 230px;scroll-snap-align:start;background:#fff;border:2.5px solid var(--ink);border-radius:var(--wob);padding:18px 16px 16px;position:relative;z-index:1;transition:transform .22s, box-shadow .22s;cursor:default}
+.card:hover{transform:translateY(-8px) rotate(-1.2deg);box-shadow:6px 8px 0 var(--ink)}
+.card .im{height:170px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card .im img{max-height:170px;object-fit:contain;transition:transform .3s}
+.card:hover .im img{transform:scale(1.07)}
+.card h3{font-family:var(--body);font-weight:800;font-size:17px;line-height:1.3;min-height:44px}
+.card .ru{font-family:var(--hand);font-size:17px;color:var(--ink2);margin-top:4px}
+.arrows{display:flex;gap:10px}
+.arr{all:unset;cursor:pointer;width:52px;height:52px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--white);box-shadow:3px 3px 0 var(--ink);transition:.18s}
+.arr:hover{background:var(--yellow);transform:translate(-1px,-1px)}
+.arr:disabled{opacity:.3;cursor:default}
+.wish{margin-top:56px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--sky);border:3px solid var(--ink);border-radius:var(--wob);padding:26px 32px}
+.wish .bubble{font-family:var(--hand);font-size:56px;line-height:1}
+.wish p{margin:0;font-size:19px}
+.wish strong{font-family:var(--hand);font-weight:400;font-size:28px;display:block;line-height:1.2}
+
+/* exclusive */
+.excl{background:var(--paper2);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.excl-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:44px}
+.gift{background:var(--white);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);transition:transform .25s, box-shadow .25s;display:flex;flex-direction:column}
+.gift:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.gift .ph{height:300px;display:flex;align-items:center;justify-content:center;background:#fff;border-bottom:3px solid var(--ink);padding:18px;overflow:hidden}
+.gift .ph img{max-height:100%;object-fit:contain;transition:transform .5s}
+.gift:hover .ph img{transform:scale(1.05)}
+.gift .tx{padding:24px 28px 28px}
+.gift h3{font-size:34px;margin-bottom:8px}
+.gift p{margin:0 0 12px}
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--yellow);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;font-size:16px;font-weight:600}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;margin-top:44px;align-items:start}
+.mapbox{position:relative;border:3px solid var(--ink);border-radius:var(--wob);overflow:hidden;box-shadow:7px 7px 0 var(--ink);background:var(--sky);aspect-ratio:4/3.4}
+.mapbox iframe{border:0;width:100%;height:100%;display:block}
+.pin{position:absolute;right:16px;top:16px;background:var(--red);color:#fff;font-family:var(--hand);font-size:22px;padding:6px 16px;border:2px solid var(--ink);border-radius:var(--wob);transform:rotate(-3deg);pointer-events:none}
+.ways{display:grid;gap:14px}
+.way{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center;background:var(--white);border:2.5px solid var(--ink);border-radius:16px;padding:14px 18px;transition:.2s}
+.way:hover{transform:translateX(6px);background:var(--yellow)}
+.way svg{width:46px;height:46px}
+.way b{font-family:var(--hand);font-weight:400;font-size:30px;line-height:1;display:block}
+.way span{font-size:16px;color:var(--ink2)}
+.hours{margin-top:26px;background:var(--white);border:2.5px solid var(--ink);border-radius:16px;padding:18px 22px}
+.hours h3{font-size:28px;margin-bottom:8px}
+.hrow{display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;font-weight:600;transition:.15s}
+.hrow:hover{background:var(--paper)}
+.hrow.today{background:var(--yellow);font-weight:800}
+.hrow .off{color:var(--ink2);font-weight:600}
+.visit .btns{margin-top:22px;gap:12px}
+.visit .btn{padding:13px 18px;font-size:15px}
+.gift .ph.cover{padding:0}
+.gift .ph.cover img{width:100%;height:100%;max-height:none;object-fit:cover}
+
+footer{background:var(--ink);color:var(--paper);padding:54px 0 64px;font-size:16px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--paper)}
+.soc{display:flex;gap:12px}
+.soc a{width:46px;height:46px;border:2px solid var(--paper);border-radius:50%;display:grid;place-items:center;transition:.2s}
+.soc a:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow);transform:rotate(-8deg)}
+.soc svg{width:20px;height:20px}
+.fine{opacity:.7;font-size:14px}
+
+.draft{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--paper);border-radius:999px;padding:5px;font:700 13px var(--body);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.draft span{padding:0 8px 0 10px;opacity:.8}
+.draft a{text-decoration:none;padding:6px 12px;border-radius:999px;transition:.2s}
+.draft a:hover{background:rgba(255,255,255,.15)}
+.draft a.on{background:var(--yellow);color:var(--ink)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s, transform .7s}
+.reveal.in{opacity:1;transform:none}
+.panel{transition:opacity .7s, transform .7s, box-shadow .3s}
+
+@media (max-width:980px){
+  .hero .wrap,.visit-grid{grid-template-columns:1fr}
+  .hero-art{max-width:440px}
+  .p1,.p2{grid-column:span 6;height:400px}
+  .p3,.p4,.p5{grid-column:span 6;height:400px}
+  .excl-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  section{padding:72px 0}
+  .wrap{padding:0 16px}
+  .nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;padding:10px 16px 18px;border-bottom:3px solid var(--ink)}
+  .nav.open{display:flex}
+  .nav a{font-size:18px}
+  .burger{display:grid;place-items:center;all:unset;cursor:pointer;width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;display:grid;place-items:center;margin-left:auto}
+  .top .wrap{gap:12px}
+  .lang button{padding:6px 8px}
+  .logo{font-size:26px}
+  .hero{padding:92px 0 40px}
+  .hero-art{max-width:300px;order:-1;margin-bottom:-6px}
+  .arrows{display:none}
+  .visit .btn{flex:1 1 auto;justify-content:center}
+  .sticker{width:104px;height:104px;padding:10px}
+  .sticker b{font-size:34px}.sticker span{font-size:14px}
+  .p1,.p2,.p3,.p4,.p5{height:360px}
+  .cap{font-size:19px}
+  .card{flex-basis:200px}
+  .wish{grid-template-columns:1fr;text-align:left;padding:22px}
+  .wish .bubble{display:none}
+  .gift .ph{height:230px}
+  .gift h3{font-size:30px}
+  .lead{font-size:18px}
+  .way b{font-size:26px}
+  .btn{padding:13px 20px;font-size:16px}
+  .draft{bottom:10px;left:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.panel{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="PELMEN">
+      <svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 60,30 90,14 74,42 98,52 70,62 84,92 54,74 44,98 38,70 8,84 26,58 2,44 32,36 16,8 42,26" fill="#ffd54a" stroke="#24201b" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="52" rx="17" ry="12" fill="#fff" stroke="#24201b" stroke-width="3.5"/><path d="M36 50 q14 -14 28 0" fill="none" stroke="#24201b" stroke-width="3"/></svg>
+      PELMEN
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#story" data-i="nStory"></a>
+      <a href="#shelf" data-i="nShelf"></a>
+      <a href="#gifts" data-i="nGifts"></a>
+      <a href="#visit" data-i="nVisit"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache">
+      <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="ru">RU</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menü"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero dots">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i="eyebrow"></div>
+      <h1 data-i="h1" data-html></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="btns">
+        <a class="btn red" href="#visit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i="b1"></span></a>
+        <a class="btn" href="#shelf" data-i="b2"></a>
+      </div>
+      <div class="status" id="status"><i></i><span></span></div>
+    </div>
+    <div class="hero-art">
+      <svg class="star" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,4 116,52 164,26 146,76 196,84 154,112 186,152 134,146 128,196 100,156 72,196 66,146 14,152 46,112 4,84 54,76 36,26 84,52" fill="#ffd54a" stroke="#24201b" stroke-width="3" stroke-linejoin="round"/></svg>
+      <img src="../img/story4.webp" alt="" width="458" height="529">
+      <div class="sticker"><b>16</b><span data-i="sec"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <h2 data-i="sH"></h2>
+    <p class="lead" data-i="sLead"></p>
+    <div class="page">
+      <figure class="panel p1" style="margin:0"><div class="cap" data-i="c1"></div><span class="num">1</span><div class="pic"><img src="../img/story1.webp" alt="" loading="lazy"></div></figure>
+      <figure class="panel p2" style="margin:0"><div class="cap bottom" data-i="c2"></div><span class="num">2</span><div class="pic"><img src="../img/story2.webp" alt="" loading="lazy"></div></figure>
+      <figure class="panel p3" style="margin:0"><div class="cap bottom" data-i="c3"></div><span class="num">3</span><div class="pic"><img src="../img/story3.webp" alt="" loading="lazy"></div></figure>
+      <figure class="panel p4" style="margin:0"><div class="cap" data-i="c4"></div><span class="num">4</span><div class="pic"><img src="../img/story4.webp" alt="" loading="lazy"></div></figure>
+      <figure class="panel p5" style="margin:0"><div class="cap bottom" data-i="c5"></div><span class="num">5</span><div class="pic"><img src="../img/story5.webp" alt="" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section id="shelf">
+  <div class="wrap">
+    <div class="shelf-head reveal">
+      <div>
+        <h2 data-i="shH"></h2>
+        <p class="lead" data-i="shLead"></p>
+      </div>
+      <div class="arrows">
+        <button class="arr" id="prev" aria-label="zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="arr" id="next" aria-label="weiter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="strip-wrap">
+      <div class="strip" id="strip"></div>
+      <div class="plank"></div>
+    </div>
+    <div class="wish reveal">
+      <div class="bubble">?!</div>
+      <p><strong data-i="wH"></strong><span data-i="wT"></span></p>
+      <a class="btn" href="mailto:hello@pelmen.ch" data-i="wB"></a>
+    </div>
+  </div>
+</section>
+
+<section class="excl" id="gifts">
+  <div class="wrap">
+    <h2 class="reveal" data-i="gH"></h2>
+    <p class="lead reveal" data-i="gLead"></p>
+    <div class="excl-grid">
+      <article class="gift reveal">
+        <div class="ph"><img src="../img/khokhloma.webp" alt="" loading="lazy"></div>
+        <div class="tx">
+          <h3 data-i="g1H"></h3>
+          <p data-i="g1T"></p>
+          <div class="tip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex:none;margin-top:2px"><ellipse cx="12" cy="12" rx="9" ry="6"/><path d="M8 12h8"/></svg><span data-i="g1Tip"></span></div>
+        </div>
+      </article>
+      <article class="gift reveal">
+        <div class="ph cover"><img src="../img/shawl-detail.webp" alt="" loading="lazy"></div>
+        <div class="tx">
+          <h3 data-i="g2H"></h3>
+          <p data-i="g2T"></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="visit dots" id="visit">
+  <div class="wrap">
+    <h2 class="reveal" data-i="vH"></h2>
+    <p class="lead reveal">Bahnhofstrasse 16, 6340 Baar</p>
+    <div class="visit-grid">
+      <div class="reveal">
+        <div class="mapbox">
+          <iframe title="Karte PELMEN Baar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bahnhofstrasse%2016%2C%206340%20Baar&z=17&output=embed"></iframe>
+          <div class="pin" data-i="pin"></div>
+        </div>
+        <div class="btns">
+          <a class="btn red" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Bahnhofstrasse%2016%2C%206340%20Baar" data-i="route"></a>
+          <a class="btn" href="tel:+41445864430">+41 44 586 44 30</a>
+          <a class="btn" href="mailto:hello@pelmen.ch">hello@pelmen.ch</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="ways">
+          <div class="way"><svg viewBox="0 0 48 48" fill="none" stroke="#24201b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="8" r="4"/><path d="M24 16l-6 10 7 5-3 13M24 16l6 7 7 2M18 26l-6 4M25 31l7 11"/></svg><div><b data-i="w1B"></b><span data-i="w1T"></span></div></div>
+          <div class="way"><svg viewBox="0 0 48 48" fill="none" stroke="#24201b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="6" width="26" height="30" rx="6"/><path d="M11 22h26M17 30h.1M31 30h.1M16 36l-5 7M32 36l5 7M18 13h12"/></svg><div><b data-i="w2B"></b><span data-i="w2T"></span></div></div>
+          <div class="way"><svg viewBox="0 0 48 48" fill="none" stroke="#24201b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30v-6l5-10h26l5 10v6z"/><circle cx="14" cy="32" r="4"/><circle cx="34" cy="32" r="4"/><path d="M11 22h26"/></svg><div><b data-i="w3B"></b><span data-i="w3T"></span></div></div>
+          <div class="way"><svg viewBox="0 0 48 48" fill="none" stroke="#24201b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="34" height="34" rx="8"/><path d="M19 34V14h7a6 6 0 0 1 0 12h-7"/></svg><div><b>Parking Gotthard</b><span data-i="w4T"></span></div></div>
+        </div>
+        <div class="hours">
+          <h3 data-i="hH"></h3>
+          <div id="hours"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo">PELMEN</div>
+      <div class="fine">RS Commerce Schweiz GmbH · © 2026</div>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/pelmen.ch" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://www.facebook.com/pelmen.ch/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h3l.5-3.5z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="draft"><span data-i="draft"></span><a class="on" href="../a/">A</a><a href="../b/">B</a></div>
+
+<script>
+const T={
+de:{nStory:'Geschichte',nShelf:'Sortiment',nGifts:'Geschenke',nVisit:'Anfahrt & Zeiten',
+eyebrow:'Russischer Laden in Baar',h1:'Pelmeni wie bei Mama: <em>16&nbsp;Sekunden</em> vom Bahnhof.',
+lead:'Pelmeni und Wareniki, Hering und Kefir, Pastila und Halwa: über 1000 Produkte aus Russland und Osteuropa, die man in keinem Schweizer Supermarkt findet.',
+b1:'So finden Sie uns',b2:'Ins Regal schauen',sec:'Sek. vom Bahnhof',
+open:'Heute offen bis ',closed:'Jetzt geschlossen · wieder offen ',
+sH:'Eine Geschichte in fünf Bildern',sLead:'Kennen Sie das? Alles ist schön in der Schweiz, und trotzdem fehlt etwas.',
+c1:'Die Schweiz. Berge, Seen, Käse, Uhren, Schoggi…',c2:'…und trotzdem fehlt etwas zum grossen Glück.',c3:'«Kennst du schon PELMEN? In Baar!»',c4:'16 Sekunden im Laufschritt vom Bahnhof Baar. Bewiesenermassen.',c5:'Problema finita. En Guete!',
+shH:'Was bei uns im Regal steht',shLead:'Hier sehen Sie nur einen kleinen Teil. Im Laden warten über 1000 Produkte.',
+wH:'Etwas nicht gefunden?',wT:'Schreiben Sie uns, was Ihnen fehlt. Wir nehmen jeden Wunsch auf.',wB:'E-Mail schreiben',
+gH:'Geschenke mit Geschichte',gLead:'Die bekanntesten Stücke russischer Volkskunst, bei uns im Laden in Baar.',
+g1H:'Chochloma',g1T:'Holz, das wie Gold glänzt: von Hand bemalt, mehrfach lackiert und im Ofen gehärtet. Darum kann man aus echten Chochloma-Schalen auch essen und trinken.',g1Tip:'Echte Chochloma erkennt man am ovalen Etikett des Herstellers auf dem Boden. Bei uns gibt es nur echte.',
+g2H:'Tücher aus Pawlowski Possad',g2T:'Wolle und Seide mit den berühmten Blumenmustern, aus der traditionsreichen Tuchmanufaktur bei Moskau. Ein Geschenk, das man jahrelang trägt.',
+vH:'Wir sind ganz in der Nähe',pin:'Hier sind wir!',route:'Route planen',
+w1B:'16 Sekunden',w1T:'im Laufschritt vom Bahnhof Baar',w2B:'3 Minuten',w2T:'mit der Bahn ab Zug',w3B:'25–30 Minuten',w3T:'ab Luzern oder Zürich',w4T:'Poststrasse 3 (Migros, Coop), gleich gegenüber',
+hH:'Öffnungszeiten',days:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],shut:'geschlossen',
+tabs:['Tiefkühler','Kühlregal','Vorrat','Süsses'],draft:'Entwurf'},
+en:{nStory:'Story',nShelf:'Products',nGifts:'Gifts',nVisit:'Directions & hours',
+eyebrow:'Russian shop in Baar',h1:'Pelmeni like Mum’s, <em>16&nbsp;seconds</em> from the station.',
+lead:'Pelmeni and vareniki, herring and kefir, pastila and halva: over 1,000 products from Russia and Eastern Europe that you won’t find in any Swiss supermarket.',
+b1:'How to find us',b2:'Look at the shelves',sec:'sec. from the station',
+open:'Open today until ',closed:'Closed now · open again ',
+sH:'A story in five pictures',sLead:'Sound familiar? Everything in Switzerland is lovely, and yet something is missing.',
+c1:'Switzerland. Mountains, lakes, cheese, watches, chocolate…',c2:'…and yet something is missing.',c3:'“Have you heard of PELMEN? In Baar!”',c4:'16 seconds at a run from Baar station. Tested.',c5:'Problema finita. Enjoy!',
+shH:'What’s on our shelves',shLead:'This is only a small part. In the shop, over 1,000 products are waiting.',
+wH:'Can’t find something?',wT:'Tell us what you’re missing. We take note of every wish.',wB:'Send an e-mail',
+gH:'Gifts with a story',gLead:'The best-known pieces of Russian folk art, in our shop in Baar.',
+g1H:'Khokhloma',g1T:'Wood that shines like gold: painted by hand, lacquered several times and hardened in a kiln. That’s why you can eat and drink from genuine Khokhloma bowls.',g1Tip:'Genuine Khokhloma has the maker’s oval label on the bottom. We sell only the real thing.',
+g2H:'Pavlovo Posad shawls',g2T:'Wool and silk with the famous floral patterns, from the historic shawl manufactory near Moscow. A gift worn for years.',
+vH:'We’re right nearby',pin:'We’re here!',route:'Plan your route',
+w1B:'16 seconds',w1T:'at a run from Baar station',w2B:'3 minutes',w2T:'by train from Zug',w3B:'25–30 minutes',w3T:'from Lucerne or Zurich',w4T:'Poststrasse 3 (Migros, Coop), right across the road',
+hH:'Opening hours',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],shut:'closed',
+tabs:['Freezer','Chilled','Pantry','Sweets'],draft:'Draft'},
+ru:{nStory:'История',nShelf:'Ассортимент',nGifts:'Подарки',nVisit:'Как добраться',
+eyebrow:'Русский магазин в Баре',h1:'Пельмени как у мамы — <em>в&nbsp;16&nbsp;секундах</em> от вокзала.',
+lead:'Пельмени и вареники, селёдка и кефир, пастила и халва: больше 1000 товаров из России и Восточной Европы, которых нет в швейцарских супермаркетах.',
+b1:'Как нас найти',b2:'Заглянуть на полки',sec:'сек. от вокзала',
+open:'Сегодня открыто до ',closed:'Сейчас закрыто · откроемся ',
+sH:'История в пяти картинках',sLead:'Знакомо? В Швейцарии всё прекрасно, и всё же чего-то не хватает.',
+c1:'Швейцария. Горы, озёра, сыр, часы, шоколад…',c2:'…и всё же чего-то не хватает для полного счастья.',c3:'«Ты уже знаешь про PELMEN? В Баре!»',c4:'16 секунд бегом от вокзала Бара. Проверено!',c5:'Problema finita. Приятного аппетита!',
+shH:'Что у нас на полках',shLead:'Здесь только малая часть. В магазине вас ждут больше 1000 товаров.',
+wH:'Не нашли, что искали?',wT:'Напишите нам, чего не хватает, — мы всё учтём.',wB:'Написать нам',
+gH:'Подарки с историей',gLead:'Самые узнаваемые образцы русского народного искусства — у нас в магазине в Баре.',
+g1H:'Хохлома',g1T:'Дерево, которое блестит как золото: ручная роспись, несколько слоёв лака и закалка в печи. Поэтому из настоящей хохломы можно есть и пить.',g1Tip:'Настоящую хохлому узнают по овальной этикетке производителя на дне. У нас — только настоящая.',
+g2H:'Павловопосадские платки',g2T:'Шерсть и шёлк со знаменитыми цветочными узорами от старинной мануфактуры под Москвой. Подарок, который носят годами.',
+vH:'Мы совсем рядом',pin:'Мы здесь!',route:'Проложить маршрут',
+w1B:'16 секунд',w1T:'бегом от вокзала Бара',w2B:'3 минуты',w2T:'на электричке из Цуга',w3B:'25–30 минут',w3T:'из Люцерна или Цюриха',w4T:'Poststrasse 3 (Migros, Coop), прямо через дорогу',
+hH:'Время работы',days:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],shut:'выходной',
+tabs:['Морозилка','Холодильник','Бакалея','Сладкое'],draft:'Черновик'}};
+
+const P=[
+['pelmeni-novosibirsk',0,'Pelmeni «Nowosibirskije»','Novosibirsk pelmeni','Пельмени «Новосибирские»'],
+['pelmeni-moscow',0,'Pelmeni «Moskowskije», Schwein & Rind','Moscow pelmeni, pork & beef','Пельмени «Московские»'],
+['pelmeni-home',0,'Hausgemachte Pelmeni, Schwein, 1 kg','Home-style pelmeni, pork, 1 kg','Пельмени домашние, свинина, 1 кг'],
+['vareniki',0,'Wareniki mit Kartoffeln','Vareniki with potato','Вареники с картошкой'],
+['vareniki-mushroom',0,'Wareniki mit Kartoffeln & Pilzen','Vareniki with potato & mushrooms','Вареники с картошкой и грибами'],
+['plombir',0,'Schokoladen-Plombir «UdSSR»','Chocolate plombir «USSR»','Пломбир шоколадный «СССР»'],
+['creme-brulee',0,'Glace Crème brûlée','Crème brûlée ice cream','Мороженое «Крем-брюле»'],
+['kefir',1,'Kefir','Kefir','Кефир'],
+['tvorog',1,'Tworog (Quark)','Tvorog (farmer’s cheese)','Творог'],
+['herring',1,'Hering nach Hausart','Home-style herring','Селёдочка по-домашнему'],
+['sauerkraut',1,'Sauerkraut','Sauerkraut','Капуста квашеная'],
+['sausage',1,'Krakauer Wurst','Krakowska sausage','Колбаса «Краковская»'],
+['kvas',1,'Kwas «Dobry»','Kvass «Dobry»','Квас «Добрый»'],
+['buckwheat',2,'Buchweizen Extra','Buckwheat Extra','Гречка экстра'],
+['barley',2,'Perlgraupen','Pearl barley','Крупа перловая'],
+['condensed-milk',2,'Kondensmilch','Condensed milk','Сгущёнка'],
+['ikra',2,'Zucchini-Kaviar','Courgette caviar','Икра кабачковая'],
+['tomatoes',2,'Eingelegte Tomaten mit Dill','Pickled tomatoes with dill','Томаты домашние укропные'],
+['sprats',2,'Rigaer Sprotten','Riga sprats','Шпроты рижские'],
+['medovik',3,'Honigtorte Medowik','Medovik honey cake','Торт «Медовик»'],
+['ptichye-moloko',3,'Pralinen «Vogelmilch»','«Bird’s Milk» sweets','Конфеты «Птичье молоко»'],
+['krasnaya-shapochka',3,'Bonbons «Rotkäppchen»','«Little Red Riding Hood» sweets','Конфеты «Красная Шапочка»'],
+['chocolate',3,'Schokolade «Babajewski»','Babaevsky chocolate','Шоколад «Бабаевский»'],
+['pastila',3,'Apfel-Pastila aus Beljow','Belyov apple pastila','Пастила Белёвская'],
+['halva',3,'Halwa «Druschba»','Halva «Druzhba»','Халва «Дружба»'],
+['pryaniki',3,'Vanille-Prjaniki','Vanilla pryaniki','Пряники ванильные'],
+['oat-cookies',3,'Haferkekse','Oat biscuits','Овсяное печенье'],
+['sushki',3,'Sushki, gesalzen','Salted sushki','Сушки-малютки солёные']];
+
+const HRS={2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[10,14]};
+let L='de',CAT=0;
+try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pelmenLang');if(T[q])L=q}catch(e){}
+
+function zurichNow(){const s=new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'});return new Date(s)}
+function fmt(h){return String(h).padStart(2,'0')+':00'}
+function render(){
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null)return;if(el.hasAttribute('data-html'))el.innerHTML=v;else el.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  // tabs
+  const tabs=document.getElementById('tabs');tabs.innerHTML='';
+  t.tabs.forEach((n,i)=>{const b=document.createElement('button');b.className='tab'+(i===CAT?' on':'');b.innerHTML=n+'<small>'+P.filter(p=>p[1]===i).length+'</small>';b.onclick=()=>{CAT=i;render();document.getElementById('strip').scrollTo({left:0})};tabs.appendChild(b)});
+  const strip=document.getElementById('strip');strip.innerHTML='';
+  const li=L==='de'?2:L==='en'?3:4;
+  P.filter(p=>p[1]===CAT).forEach(p=>{const c=document.createElement('div');c.className='card';c.innerHTML='<div class="im"><img loading="lazy" src="../img/p/'+p[0]+'.webp" alt=""></div><h3>'+p[li]+'</h3>'+(L==='ru'?'':'<div class="ru">'+p[4]+'</div>');strip.appendChild(c)});
+  updArrows();
+  // hours
+  const now=zurichNow(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  const order=[1,2,3,4,5,6,0];const box=document.getElementById('hours');box.innerHTML='';
+  order.forEach(i=>{const r=document.createElement('div');r.className='hrow'+(i===d?' today':'');const hr=HRS[i];r.innerHTML='<span>'+t.days[i]+'</span>'+(hr?'<span>'+fmt(hr[0])+'–'+fmt(hr[1])+'</span>':'<span class="off">'+t.shut+'</span>');box.appendChild(r)});
+  const st=document.getElementById('status');const today=HRS[d];
+  if(today&&h>=today[0]&&h<today[1]){st.className='status';st.querySelector('span').textContent=t.open+fmt(today[1])}
+  else{let k=d,first=true,txt='';for(let n=0;n<8;n++){const hr=HRS[k];if(hr&&!(first&&h>=hr[0])){txt=(n===0?'':t.days[k]+' ')+fmt(hr[0]);break}k=(k+1)%7;first=false}
+    st.className='status closed';st.querySelector('span').textContent=t.closed+txt}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('pelmenLang',L)}catch(e){};render()});
+const strip=document.getElementById('strip');
+function step(){const c=strip.querySelector('.card');return c?c.offsetWidth+22:240}
+document.getElementById('prev').onclick=()=>strip.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('next').onclick=()=>strip.scrollBy({left:step(),behavior:'smooth'});
+function updArrows(){document.getElementById('prev').disabled=strip.scrollLeft<4;document.getElementById('next').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4}
+strip.addEventListener('scroll',updArrows,{passive:true});addEventListener('resize',updArrows);
+render();
+// header slides up smoothly on scroll down
+let ly=scrollY;const hdr=document.getElementById('top');
+addEventListener('scroll',()=>{const y=scrollY;if(y>ly&&y>120&&!document.getElementById('nav').classList.contains('open'))hdr.classList.add('hide');else if(y<ly)hdr.classList.remove('hide');ly=y},{passive:true});
+document.getElementById('burger').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.panel').forEach((el,i)=>{if(el.classList.contains('panel'))el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+</script>
+</body>
+</html>
