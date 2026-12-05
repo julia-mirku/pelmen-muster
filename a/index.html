@@ -95,14 +95,46 @@ section{padding:96px 0}
 .strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 6px 34px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .plank{height:16px;background:#b98a55;border:3px solid var(--ink);border-radius:6px;box-shadow:0 7px 0 rgba(36,32,27,.15);margin-top:-30px;position:relative;z-index:0}
-.card{flex:0 0 230px;scroll-snap-align:start;background:#fff;border:2.5px solid var(--ink);border-radius:var(--wob);padding:18px 16px 16px;position:relative;z-index:1;transition:transform .22s, box-shadow .22s;cursor:default}
+.card{flex:0 0 230px;scroll-snap-align:start;background:#fff;border:2.5px solid var(--ink);border-radius:var(--wob);padding:18px 16px 16px;position:relative;z-index:1;transition:transform .22s, box-shadow .22s;cursor:default;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-8px) rotate(-1.2deg);box-shadow:6px 8px 0 var(--ink)}
 .card .im{height:170px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .card .im img{max-height:170px;object-fit:contain;transition:transform .3s}
 .card:hover .im img{transform:scale(1.07)}
-.card h3{font-family:var(--body);font-weight:800;font-size:17px;line-height:1.3;min-height:44px}
-.card .ru{font-family:var(--hand);font-size:17px;color:var(--ink2);margin-top:4px}
-.arrows{display:flex;gap:10px}
+.card h3{font-family:var(--body);font-weight:800;font-size:17px;line-height:1.3;min-height:44px;margin-bottom:12px}
+.card .ru{font-family:var(--hand);font-size:17px;color:var(--ink2);margin:-8px 0 14px}
+.arrows{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:22px}
+.arrows .cnt{font-family:var(--hand);font-size:20px;min-width:70px;text-align:center}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:34px;align-items:start}
+.take{all:unset;cursor:pointer;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border:2.5px solid var(--ink);border-radius:999px;font:800 15px var(--body);background:var(--yellow);transition:.18s}
+.take:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.card.got .take{background:var(--ink);color:var(--paper)}
+.card.got{box-shadow:5px 5px 0 var(--yellow),5px 5px 0 2.5px var(--ink)}
+.take svg{width:16px;height:16px}
+.book{position:sticky;top:96px;background:#fff;border:3px solid var(--ink);border-radius:10px 18px 18px 10px;box-shadow:7px 7px 0 var(--ink);padding:22px 20px 20px 46px;margin-top:26px;transition:top .45s}
+.book::before{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:2px solid var(--red);opacity:.7}
+.book .rings{position:absolute;left:-13px;top:22px;bottom:22px;display:flex;flex-direction:column;justify-content:space-between}
+.book .rings i{width:26px;height:12px;border:3px solid var(--ink);border-radius:999px;background:var(--paper)}
+.book h3{font-size:30px;line-height:1.1;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.book h3 small{font-family:var(--body);font-size:14px;font-weight:800;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:0 9px;white-space:nowrap}
+.book.wig{animation:wig .45s}
+@keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(1.5deg)}}
+.pages{min-height:230px;background:repeating-linear-gradient(transparent 0 35px,#cbdcec 35px 37px)}
+.bl{display:flex;align-items:center;gap:9px;height:37px;font-family:var(--hand);font-size:20px;line-height:1}
+.bl .ck{all:unset;cursor:pointer;width:18px;height:18px;border:2.5px solid var(--ink);border-radius:4px;flex:none;display:grid;place-items:center;background:#fff}
+.bl.dn .ck{background:var(--yellow)}
+.bl.dn .ck::after{content:"";width:8px;height:4px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px)}
+.bl .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl.dn .tx{text-decoration:line-through;color:var(--ink2)}
+.bl .q{font-family:var(--body);font-weight:800;font-size:13px}
+.bl .x{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;text-align:center;font:700 18px/24px var(--body);color:var(--ink2);flex:none}
+.bl .x:hover{background:var(--paper)}
+.bempty{font-family:var(--hand);font-size:19px;line-height:37px;color:var(--ink2)}
+.bact{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bact .btn{padding:10px 16px;font-size:15px}
+.bact .btn[disabled]{opacity:.35;pointer-events:none}
+.fly{position:fixed;z-index:90;pointer-events:none;transition:transform .7s cubic-bezier(.5,-0.3,.6,1),opacity .7s;object-fit:contain}
+@media (max-width:1100px){.shop{grid-template-columns:minmax(0,1fr)}.book{position:relative;top:auto;width:100%;min-width:0;box-sizing:border-box;max-width:560px;margin:34px auto 0}}
+@media (max-width:760px){.book{width:calc(100% - 20px);margin:34px 6px 0 14px}}
 .arr{all:unset;cursor:pointer;width:52px;height:52px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--white);box-shadow:3px 3px 0 var(--ink);transition:.18s}
 .arr:hover{background:var(--yellow);transform:translate(-1px,-1px)}
 .arr:disabled{opacity:.3;cursor:default}
@@ -188,7 +220,6 @@ footer .logo{color:var(--ink)}
   .hero h1{font-size:36px;margin-bottom:14px}
   .eyebrow{margin-bottom:14px;font-size:18px}
   .btns{margin-top:20px}
-  .arrows{display:none}
   .visit .btn{flex:1 1 auto;justify-content:center}
   .sticker{width:78px;height:78px;padding:6px;right:-8%;border-width:2px;box-shadow:3px 3px 0 var(--ink)}
   .sticker b{font-size:26px}.sticker span{font-size:10.5px}
@@ -270,15 +301,26 @@ footer .logo{color:var(--ink)}
         <h2 data-i="shH"></h2>
         <p class="lead" data-i="shLead"></p>
       </div>
-      <div class="arrows">
+    </div>
+    <div class="shop">
+      <div>
+        <div class="tabs" id="tabs"></div>
+        <div class="strip-wrap">
+          <div class="strip" id="strip"></div>
+          <div class="plank"></div>
+        </div>
+        <div class="arrows">
         <button class="arr" id="prev" aria-label="zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="cnt" id="cnt"></span>
         <button class="arr" id="next" aria-label="weiter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-    </div>
-    <div class="tabs" id="tabs"></div>
-    <div class="strip-wrap">
-      <div class="strip" id="strip"></div>
-      <div class="plank"></div>
+      </div>
+      <aside class="book" id="book" aria-live="polite">
+        <div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3><span data-i="nbH"></span><small id="nbn"></small></h3>
+        <div class="pages" id="pages"></div>
+        <div class="bact"><a class="btn" id="nbmail" href="#" data-i="nbMail"></a><button class="btn" id="nbclear" style="background:var(--white)" data-i="nbClear"></button></div>
+      </aside>
     </div>
     <div class="wish reveal">
       <div class="bubble">?!</div>
@@ -369,7 +411,7 @@ b1:'So finden Sie uns',b2:'Ins Regal schauen',sec:'Sek. vom Bahnhof',
 open:'Heute offen bis ',closed:'Jetzt geschlossen · öffnet ',today:'heute um ',tomorrow:'morgen um ',onDay:['am Sonntag um ','am Montag um ','am Dienstag um ','am Mittwoch um ','am Donnerstag um ','am Freitag um ','am Samstag um '],
 sH:'Eine Geschichte in fünf Bildern',sLead:'Kennen Sie das? Alles ist schön in der Schweiz, und trotzdem fehlt etwas.',
 c1:'Die Schweiz. Berge, Seen, Käse, Uhren, Schoggi…',c2:'…und trotzdem fehlt etwas zum grossen Glück.',c3:'«Kennst du schon PELMEN? In Baar!»',c4:'16 Sekunden im Laufschritt vom Bahnhof Baar. Bewiesenermassen.',c5:'Problema finita. En Guete!',
-shH:'Was bei uns im Regal steht',shLead:'Hier sehen Sie nur einen kleinen Teil. Im Laden warten über 1000 Produkte.',
+nbH:'Mein Einkaufsheft',nbItems:' Pos.',nbEmpty:'Noch leer. Tippen Sie bei einem Produkt auf «Ins Heft».',nbMail:'An mich mailen',nbClear:'Leeren',take:'Ins Heft',got:'Im Heft',subj:'Mein Einkaufszettel für PELMEN, Bahnhofstrasse 16, Baar',shH:'Was bei uns im Regal steht',shLead:'Hier sehen Sie nur einen kleinen Teil. Im Laden warten über 1000 Produkte.',
 wH:'Etwas nicht gefunden?',wT:'Schreiben Sie uns, was Ihnen fehlt. Wir nehmen jeden Wunsch auf.',wB:'E-Mail schreiben',
 gH:'Geschenke mit Geschichte',gLead:'Die bekanntesten Stücke russischer Volkskunst, bei uns im Laden in Baar.',
 g1H:'Chochloma',g1T:'Holz, das wie Gold glänzt: von Hand bemalt, mehrfach lackiert und im Ofen gehärtet. Darum kann man aus echten Chochloma-Schalen auch essen und trinken.',g1Tip:'Echte Chochloma erkennt man am ovalen Etikett des Herstellers auf dem Boden. Bei uns gibt es nur echte.',
@@ -385,7 +427,7 @@ b1:'How to find us',b2:'Look at the shelves',sec:'sec. from the station',
 open:'Open today until ',closed:'Closed now · opens ',today:'today at ',tomorrow:'tomorrow at ',onDay:['on Sunday at ','on Monday at ','on Tuesday at ','on Wednesday at ','on Thursday at ','on Friday at ','on Saturday at '],
 sH:'A story in five pictures',sLead:'Sound familiar? Everything in Switzerland is lovely, and yet something is missing.',
 c1:'Switzerland. Mountains, lakes, cheese, watches, chocolate…',c2:'…and yet something is missing.',c3:'“Have you heard of PELMEN? In Baar!”',c4:'16 seconds at a run from Baar station. Tested.',c5:'Problema finita. Enjoy!',
-shH:'What’s on our shelves',shLead:'This is only a small part. In the shop, over 1,000 products are waiting.',
+nbH:'My shopping notebook',nbItems:' items',nbEmpty:'Still empty. Tap “Add” on a product.',nbMail:'Email it to me',nbClear:'Clear',take:'Add',got:'Added',subj:'My shopping list for PELMEN, Bahnhofstrasse 16, Baar',shH:'What’s on our shelves',shLead:'This is only a small part. In the shop, over 1,000 products are waiting.',
 wH:'Can’t find something?',wT:'Tell us what you’re missing. We take note of every wish.',wB:'Send an e-mail',
 gH:'Gifts with a story',gLead:'The best-known pieces of Russian folk art, in our shop in Baar.',
 g1H:'Khokhloma',g1T:'Wood that shines like gold: painted by hand, lacquered several times and hardened in a kiln. That’s why you can eat and drink from genuine Khokhloma bowls.',g1Tip:'Genuine Khokhloma has the maker’s oval label on the bottom. We sell only the real thing.',
@@ -401,7 +443,7 @@ b1:'Как нас найти',b2:'Заглянуть на полки',sec:'се�
 open:'Сегодня открыто до ',closed:'Сейчас закрыто · откроемся ',today:'сегодня в ',tomorrow:'завтра в ',onDay:['в воскресенье в ','в понедельник в ','во вторник в ','в среду в ','в четверг в ','в пятницу в ','в субботу в '],
 sH:'История в пяти картинках',sLead:'Знакомо? В Швейцарии всё прекрасно, и всё же чего-то не хватает.',
 c1:'Швейцария. Горы, озёра, сыр, часы, шоколад…',c2:'…и всё же чего-то не хватает для полного счастья.',c3:'«Ты уже знаешь про PELMEN? В Баре!»',c4:'16 секунд бегом от вокзала Бара. Проверено!',c5:'Problema finita. Приятного аппетита!',
-shH:'Что у нас на полках',shLead:'Здесь только малая часть. В магазине вас ждут больше 1000 товаров.',
+nbH:'Моя книжечка',nbItems:' поз.',nbEmpty:'Пока пусто. Нажмите «В книжечку» у товара.',nbMail:'Отправить себе на почту',nbClear:'Очистить',take:'В книжечку',got:'В книжечке',subj:'Мой список покупок в PELMEN, Bahnhofstrasse 16, Baar',shH:'Что у нас на полках',shLead:'Здесь только малая часть. В магазине вас ждут больше 1000 товаров.',
 wH:'Не нашли, что искали?',wT:'Напишите нам, чего не хватает, — мы всё учтём.',wB:'Написать нам',
 gH:'Подарки с историей',gLead:'Самые узнаваемые образцы русского народного искусства — у нас в магазине в Баре.',
 g1H:'Хохлома',g1T:'Дерево, которое блестит как золото: ручная роспись, несколько слоёв лака и закалка в печи. Поэтому из настоящей хохломы можно есть и пить.',g1Tip:'Настоящую хохлому узнают по овальной этикетке производителя на дне. У нас — только настоящая.',
@@ -442,7 +484,9 @@ const P=[
 ['sushki',3,'Suschki, gesalzen','Salted sushki','Сушки-малютки солёные']];
 
 const HRS={2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[10,14]};
-let L='de',CAT=0;
+let L='de',CAT=0,LIST=[];
+const PM=Object.fromEntries(P.map(p=>[p[0],p]));
+try{const s=JSON.parse(localStorage.getItem('pelmenList')||'[]');if(Array.isArray(s))LIST=s.filter(x=>x&&PM[x.s])}catch(e){}
 try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pelmenLang');if(T[q])L=q}catch(e){}
 
 const HOL=['12-25','12-26','01-01'];
@@ -459,7 +503,7 @@ function render(){
   t.tabs.forEach((n,i)=>{const b=document.createElement('button');b.className='tab'+(i===CAT?' on':'');b.innerHTML=n+'<small>'+P.filter(p=>p[1]===i).length+'</small>';b.onclick=()=>{CAT=i;render();document.getElementById('strip').scrollTo({left:0})};tabs.appendChild(b)});
   const strip=document.getElementById('strip');strip.innerHTML='';
   const li=L==='de'?2:L==='en'?3:4;
-  P.filter(p=>p[1]===CAT).forEach(p=>{const c=document.createElement('div');c.className='card';c.innerHTML='<div class="im"><img loading="lazy" src="../img/p/'+p[0]+'.webp" alt=""></div><h3>'+p[li]+'</h3>'+(L==='ru'?'':'<div class="ru">'+p[4]+'</div>');strip.appendChild(c)});
+  P.filter(p=>p[1]===CAT).forEach(p=>{const on=!!LIST.find(x=>x.s===p[0]);const c=document.createElement('div');c.className='card'+(on?' got':'');c.innerHTML='<div class="im"><img loading="lazy" src="../img/p/'+p[0]+'.webp" alt=""></div><h3>'+p[li]+'</h3>'+(L==='ru'?'':'<div class="ru">'+p[4]+'</div>')+'<button class="take" aria-pressed="'+on+'">'+(on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+t.got:'+ '+t.take)+'</button>';c.querySelector('.take').onclick=()=>take(p[0],c);strip.appendChild(c)});book();
   updArrows();
   // hours
   const d=zp().d;
@@ -468,11 +512,33 @@ function render(){
   setStatus(t);
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('pelmenLang',L)}catch(e){};render()});
+
+function saveL(){try{localStorage.setItem('pelmenList',JSON.stringify(LIST))}catch(e){}}
+function take(sl,card){const i=LIST.findIndex(x=>x.s===sl);const sx=document.getElementById('strip').scrollLeft;
+  if(i>=0)LIST.splice(i,1);else{LIST.push({s:sl,q:1,d:0});fly(card)}
+  saveL();render();document.getElementById('strip').scrollLeft=sx}
+function fly(card){const bk=document.getElementById('book');const im=card.querySelector('img');if(!im||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const a=im.getBoundingClientRect(),b=bk.getBoundingClientRect();
+  if(b.top>innerHeight||b.bottom<0){bk.classList.remove('wig');void bk.offsetWidth;bk.classList.add('wig');return}
+  const f=im.cloneNode();f.className='fly';Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.appendChild(f);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+60-a.top-a.height/2)+'px) scale(.2) rotate(20deg)';f.style.opacity='.3'}));
+  setTimeout(()=>{f.remove();bk.classList.remove('wig');void bk.offsetWidth;bk.classList.add('wig')},720)}
+function book(){const t=T[L];const li=L==='de'?2:L==='en'?3:4;const pg=document.getElementById('pages');pg.innerHTML='';
+  if(!LIST.length)pg.innerHTML='<div class="bempty">'+t.nbEmpty+'</div>';
+  LIST.forEach(x=>{const p=PM[x.s];const r=document.createElement('div');r.className='bl'+(x.d?' dn':'');
+    r.innerHTML='<button class="ck" aria-label="✓"></button><span class="tx"></span>'+(x.q>1?'<span class="q">×'+x.q+'</span>':'')+'<button class="x" aria-label="×">×</button>';
+    r.querySelector('.tx').textContent=p[li];r.querySelector('.tx').title=p[li];
+    r.querySelector('.ck').onclick=()=>{x.d=x.d?0:1;saveL();book()};r.querySelector('.x').onclick=()=>{LIST=LIST.filter(y=>y!==x);saveL();render()};pg.appendChild(r)});
+  document.getElementById('nbn').textContent=LIST.length?LIST.length+t.nbItems:'';
+  const body=LIST.map(x=>{const p=PM[x.s];return '☐ '+p[li]+(L==='ru'?'':' ('+p[4]+')')+(x.q>1?' ×'+x.q:'')}).join('\n')+'\n\nPELMEN · Bahnhofstrasse 16, 6340 Baar · +41 44 586 44 30';
+  const a=document.getElementById('nbmail');a.href='mailto:?subject='+encodeURIComponent(t.subj)+'&body='+encodeURIComponent(body);
+  a.toggleAttribute('disabled',!LIST.length);document.getElementById('nbclear').toggleAttribute('disabled',!LIST.length)}
+document.getElementById('nbclear').onclick=()=>{LIST=[];saveL();render()};
 const strip=document.getElementById('strip');
 function step(){const c=strip.querySelector('.card');return c?c.offsetWidth+22:240}
 document.getElementById('prev').onclick=()=>strip.scrollBy({left:-step(),behavior:'smooth'});
 document.getElementById('next').onclick=()=>strip.scrollBy({left:step(),behavior:'smooth'});
-function updArrows(){document.getElementById('prev').disabled=strip.scrollLeft<4;document.getElementById('next').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4}
+function updArrows(){const cs=strip.querySelectorAll('.card'),st=step();if(cs.length){const f=Math.round(strip.scrollLeft/st)+1,l=Math.min(cs.length,Math.floor((strip.scrollLeft+strip.clientWidth+8)/st));document.getElementById('cnt').textContent=f+(l>f?'–'+l:'')+' / '+cs.length}document.getElementById('prev').disabled=strip.scrollLeft<4;document.getElementById('next').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4}
 strip.addEventListener('scroll',updArrows,{passive:true});addEventListener('resize',updArrows);
 render();
 // header slides up smoothly on scroll down
